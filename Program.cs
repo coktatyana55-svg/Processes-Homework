@@ -3,8 +3,6 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-// EN: Child mode runs in a separate OS process.
-// UK: Дочірній режим виконується в окремому процесі ОС.
 Console.OutputEncoding = Encoding.UTF8;
 if (args.Length > 0)
     return RunChild(args);
@@ -31,8 +29,6 @@ while (true)
 */
 static void Task1()
 {
-    // EN: Wait for the child before reading its exit code.
-    // UK: Очікуємо завершення дочірнього процесу перед читанням коду.
     using var child = StartChild("work", "2", "7");
     child.WaitForExit();
     Console.WriteLine($"Код завершення: {child.ExitCode}");
@@ -57,8 +53,6 @@ static void Task2()
     using var child = StartChild("work", "5", "0");
     if (choice == "2")
     {
-        // EN: Kill only the child created by this application.
-        // UK: Завершуємо лише створений цим застосунком процес.
         try { child.Kill(); }
         catch (InvalidOperationException) when (child.HasExited) { }
     }
@@ -114,8 +108,6 @@ static void Task4()
     Console.WriteLine($"Код завершення: {child.ExitCode}");
 }
 
-// EN: ArgumentList preserves spaces and passes arguments without shell parsing.
-// UK: ArgumentList зберігає пробіли та передає аргументи без командної оболонки.
 static Process StartChild(params string[] arguments)
 {
     string executable = Environment.ProcessPath
@@ -158,8 +150,6 @@ static int RunChild(string[] arguments)
     }
 }
 
-// EN: Perform the requested operation in the child process.
-// UK: Виконуємо задану арифметичну операцію в дочірньому процесі.
 static int Calculate(string first, string second, string operation)
 {
     Console.WriteLine($"Аргументи: {first}, {second}, {operation}");
@@ -186,8 +176,6 @@ static int Calculate(string first, string second, string operation)
     return 0;
 }
 
-// EN: Count complete words case-insensitively, escaping regex metacharacters.
-// UK: Рахуємо цілі слова без урахування регістру, екрануємо спецсимволи.
 static int CountWord(string path, string word)
 {
     if (string.IsNullOrWhiteSpace(word))
